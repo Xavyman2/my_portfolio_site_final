@@ -64,7 +64,7 @@ export function Header() {
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center space-x-4">
           <Button variant="ghost" size="icon" asChild>
-            <a href="tel:+1234567890" aria-label="Call us">
+            <a href="tel:+256754425315" aria-label="Call us">
               <Phone className="h-4 w-4" />
             </a>
           </Button>
@@ -115,11 +115,11 @@ export function Header() {
               )
             })}
             <div className="flex items-center space-x-4 pt-4 border-t border-border">
-              <Button variant="ghost" size="icon" asChild>
-                <a href="tel:+1234567890" aria-label="Call us">
+                <Button variant="ghost" size="icon" asChild>
+                  <a href="tel:+256754425315" aria-label="Call us">
                   <Phone className="h-4 w-4" />
-                </a>
-              </Button>
+                  </a>
+                </Button>
               <Button variant="ghost" size="icon" asChild>
                 <a href="mailto:nextrouterdev@gmail.com" aria-label="Email us">
                   <Mail className="h-4 w-4" />

@@ -47,7 +47,7 @@ export function HeroSection() {
           {/* Quick Contact Links */}
           <div className="flex flex-wrap justify-center gap-6 animate-slide-up">
             <a
-              href="tel:+1234567890"
+              href="tel:+256754425315"
               className="flex items-center gap-2 text-foreground/80 hover:text-primary transition-colors group"
             >
               <div className="p-3 rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
@@ -73,7 +73,7 @@ export function HeroSection() {
             </a>
             
             <a
-              href="https://wa.me/1234567890?text=Hi%20I%27d%20like%20to%20discuss%20a%20project"
+              href="https://wa.me/256754425315?text=Hi%20I%27d%20like%20to%20discuss%20a%20project"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-foreground/80 hover:text-primary transition-colors group"

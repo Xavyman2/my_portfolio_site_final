@@ -53,7 +53,7 @@ export function Footer() {
               </Button>
               <Button variant="ghost" size="icon" asChild>
                 <a
-                  href="https://wa.me/1234567890?text=Hi%20I%27d%20like%20to%20discuss%20a%20project"
+                  href="https://wa.me/256754425315?text=Hi%20I%27d%20like%20to%20discuss%20a%20project"
                   aria-label="WhatsApp us"
                   target="_blank"
                   rel="noopener noreferrer"

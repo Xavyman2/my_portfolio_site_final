@@ -27,7 +27,7 @@ export function ContactCTABanner() {
             <FadeIn delay={0.2}>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Button size="lg" asChild className="text-lg px-8 py-4">
-              <a href="tel:+1234567890" className="flex items-center gap-2">
+              <a href="tel:+256754425315" className="flex items-center gap-2">
                 <Phone className="h-5 w-5" />
                 Call Now
               </a>
@@ -45,7 +45,7 @@ export function ContactCTABanner() {
             
             <Button variant="secondary" size="lg" asChild className="text-lg px-8 py-4">
               <a
-                href="https://wa.me/1234567890?text=Hi%20I%27d%20like%20to%20discuss%20a%20project"
+                href="https://wa.me/256754425315?text=Hi%20I%27d%20like%20to%20discuss%20a%20project"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2"
