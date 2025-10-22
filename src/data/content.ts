@@ -97,7 +97,7 @@ export const testimonials: Testimonial[] = [
     role: 'Freelancer Electrical Engineer',
     company: 'Independent Contractor',
     content: 'Exceptional web development skills! The technical precision and attention to detail in my portfolio website was outstanding. The performance optimization and modern design perfectly showcase my engineering work.',
-    avatar: '/testimonials/mudde-timothy.jpg',
+    avatar: '', // Using initials fallback
     rating: 5,
   },
   {
@@ -106,7 +106,7 @@ export const testimonials: Testimonial[] = [
     role: 'CEO',
     company: 'Ubuntu African Missions',
     content: 'Our charity organization needed a professional online presence, and the results exceeded our expectations. The donation integration and responsive design helped us reach more people and increase our impact in the community.',
-    avatar: '/testimonials/buriga-reagan.jpg',
+    avatar: '', // Using initials fallback
     rating: 5,
   },
   {
@@ -115,7 +115,7 @@ export const testimonials: Testimonial[] = [
     role: 'CEO & Director',
     company: 'Kitaregerwa Charity, Mityana',
     content: 'The website developed for our charity has been instrumental in expanding our reach. The clean design, easy navigation, and mobile optimization have significantly improved our ability to connect with donors and volunteers.',
-    avatar: '/testimonials/bulega-sulaiman.jpg',
+    avatar: '', // Using initials fallback
     rating: 5,
   },
 ]

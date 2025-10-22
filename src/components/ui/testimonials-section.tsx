@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
 import { Star } from 'lucide-react'
 import { testimonials } from '@/data/content'
@@ -5,6 +8,11 @@ import { containerStyles } from '@/lib/utils'
 import { AnimatedSection, ScaleIn } from '@/components/ui/animated-section'
 
 export function TestimonialsSection() {
+  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({})
+
+  const handleImageError = (testimonialId: string) => {
+    setImageErrors(prev => ({ ...prev, [testimonialId]: true }))
+  }
   return (
     <section className="py-20 relative overflow-hidden">
       {/* Animated Dots Background */}
@@ -32,8 +40,9 @@ export function TestimonialsSection() {
               {/* Rating */}
               <div className="flex items-center mb-4">
                 {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-primary text-primary" />
+                  <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400 mr-1" />
                 ))}
+                <span className="ml-2 text-sm font-medium text-foreground/70">({testimonial.rating}.0)</span>
               </div>
               
               {/* Content */}
@@ -43,18 +52,19 @@ export function TestimonialsSection() {
               
               {/* Author */}
               <div className="flex items-center">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center mr-4 ${
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center mr-4 overflow-hidden ${
                   index === 0 ? 'bg-gradient-to-br from-blue-500 to-blue-600' :
                   index === 1 ? 'bg-gradient-to-br from-green-500 to-green-600' :
                   'bg-gradient-to-br from-purple-500 to-purple-600'
                 }`}>
-                  {testimonial.avatar ? (
+                  {testimonial.avatar && !imageErrors[testimonial.id] ? (
                     <Image
                       src={testimonial.avatar}
                       alt={testimonial.name}
                       width={48}
                       height={48}
-                      className="rounded-full"
+                      className="rounded-full object-cover w-full h-full"
+                      onError={() => handleImageError(testimonial.id)}
                     />
                   ) : (
                     <span className="text-white font-bold text-lg">
