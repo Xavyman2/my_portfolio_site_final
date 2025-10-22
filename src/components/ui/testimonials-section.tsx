@@ -13,6 +13,27 @@ export function TestimonialsSection() {
   const handleImageError = (testimonialId: string) => {
     setImageErrors(prev => ({ ...prev, [testimonialId]: true }))
   }
+
+  const renderStars = (rating: number) => {
+    return [...Array(5)].map((_, i) => {
+      const isFilled = i < Math.floor(rating)
+      const isHalfFilled = i === Math.floor(rating) && rating % 1 !== 0
+      
+      return (
+        <Star 
+          key={i} 
+          className={`h-5 w-5 mr-1 ${
+            isFilled 
+              ? 'fill-yellow-400 text-yellow-400' 
+              : isHalfFilled
+              ? 'fill-yellow-200 text-yellow-400' 
+              : 'fill-gray-200 text-gray-300'
+          }`}
+        />
+      )
+    })
+  }
+
   return (
     <section className="py-20 relative overflow-hidden">
       {/* Animated Dots Background */}
@@ -37,50 +58,54 @@ export function TestimonialsSection() {
           {testimonials.map((testimonial, index) => (
             <ScaleIn key={testimonial.id} delay={index * 0.15}>
               <div className="bg-background border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
-              {/* Rating */}
-              <div className="flex items-center mb-4">
-                {[...Array(testimonial.rating)].map((_, i) => (
-                  <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400 mr-1" />
-                ))}
-                <span className="ml-2 text-sm font-medium text-foreground/70">({testimonial.rating}.0)</span>
-              </div>
-              
-              {/* Content */}
-              <blockquote className="text-foreground/80 mb-6 leading-relaxed">
-                {`“${testimonial.content}”`}
-              </blockquote>
-              
-              {/* Author */}
-              <div className="flex items-center">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center mr-4 overflow-hidden ${
-                  index === 0 ? 'bg-gradient-to-br from-blue-500 to-blue-600' :
-                  index === 1 ? 'bg-gradient-to-br from-green-500 to-green-600' :
-                  'bg-gradient-to-br from-purple-500 to-purple-600'
-                }`}>
-                  {testimonial.avatar && !imageErrors[testimonial.id] ? (
-                    <Image
-                      src={testimonial.avatar}
-                      alt={testimonial.name}
-                      width={48}
-                      height={48}
-                      className="rounded-full object-cover w-full h-full"
-                      onError={() => handleImageError(testimonial.id)}
-                    />
-                  ) : (
-                    <span className="text-white font-bold text-lg">
-                      {testimonial.name.split(' ').map(n => n.charAt(0)).join('')}
-                    </span>
-                  )}
+                
+                {/* Author Section - Top with bigger avatar */}
+                <div className="flex items-center mb-6">
+                  <div className={`w-16 h-16 rounded-full flex items-center justify-center mr-4 overflow-hidden shadow-lg ${
+                    index === 0 ? 'bg-gradient-to-br from-blue-500 to-blue-600' :
+                    index === 1 ? 'bg-gradient-to-br from-green-500 to-green-600' :
+                    'bg-gradient-to-br from-purple-500 to-purple-600'
+                  }`}>
+                    {testimonial.avatar && !imageErrors[testimonial.id] ? (
+                      <Image
+                        src={testimonial.avatar}
+                        alt={testimonial.name}
+                        width={64}
+                        height={64}
+                        className="rounded-full object-cover w-full h-full"
+                        onError={() => handleImageError(testimonial.id)}
+                        priority
+                      />
+                    ) : (
+                      <span className="text-white font-bold text-xl">
+                        {testimonial.name.split(' ').map(n => n.charAt(0)).join('')}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-semibold text-foreground text-lg">
+                      {testimonial.name}
+                    </p>
+                    <p className="text-sm text-foreground/60">
+                      {testimonial.role}
+                    </p>
+                    <p className="text-xs text-foreground/50">
+                      {testimonial.company}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-semibold text-foreground">
-                    {testimonial.name}
-                  </p>
-                  <p className="text-sm text-foreground/60">
-                    {testimonial.role} at {testimonial.company}
-                  </p>
+
+                {/* Rating with partial stars */}
+                <div className="flex items-center mb-4">
+                  {renderStars(testimonial.rating)}
+                  <span className="ml-2 text-sm font-medium text-foreground/70">({testimonial.rating})</span>
                 </div>
-              </div>
+              
+                {/* Content */}
+                <blockquote className="text-foreground/80 leading-relaxed">
+                  {`"${testimonial.content}"`}
+                </blockquote>
+                
               </div>
             </ScaleIn>
           ))}
