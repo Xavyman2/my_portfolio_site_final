@@ -43,7 +43,11 @@ export function TestimonialsSection() {
               
               {/* Author */}
               <div className="flex items-center">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                <div className={`w-12 h-12 rounded-full flex items-center justify-center mr-4 ${
+                  index === 0 ? 'bg-gradient-to-br from-blue-500 to-blue-600' :
+                  index === 1 ? 'bg-gradient-to-br from-green-500 to-green-600' :
+                  'bg-gradient-to-br from-purple-500 to-purple-600'
+                }`}>
                   {testimonial.avatar ? (
                     <Image
                       src={testimonial.avatar}
@@ -53,8 +57,8 @@ export function TestimonialsSection() {
                       className="rounded-full"
                     />
                   ) : (
-                    <span className="text-primary font-semibold text-lg">
-                      {testimonial.name.charAt(0)}
+                    <span className="text-white font-bold text-lg">
+                      {testimonial.name.split(' ').map(n => n.charAt(0)).join('')}
                     </span>
                   )}
                 </div>

@@ -15,7 +15,7 @@ const quickLinks = [
 ]
 
 const socialLinks = [
-  { name: 'GitHub', href: 'https://github.com', icon: Github },
+  { name: 'GitHub', href: '', icon: Github }, // Profile being built
   { name: 'LinkedIn', href: 'https://linkedin.com', icon: Linkedin },
   { name: 'Twitter', href: 'https://twitter.com', icon: Twitter },
 ]
@@ -91,16 +91,27 @@ export function Footer() {
             <h3 className="font-semibold text-foreground mb-4">Connect</h3>
             <div className="flex flex-col space-y-2">
               {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-foreground/80 hover:text-secondary transition-all duration-300 group hover:translate-x-2"
-                >
-                  <link.icon className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
-                  <span className="group-hover:font-semibold">{link.name}</span>
-                </a>
+                link.href ? (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-2 text-foreground/80 hover:text-secondary transition-all duration-300 group hover:translate-x-2"
+                  >
+                    <link.icon className="h-4 w-4 group-hover:scale-110 transition-transform duration-300" />
+                    <span className="group-hover:font-semibold">{link.name}</span>
+                  </a>
+                ) : (
+                  <div
+                    key={link.name}
+                    className="flex items-center space-x-2 text-foreground/40 cursor-not-allowed"
+                    title="Profile being built"
+                  >
+                    <link.icon className="h-4 w-4" />
+                    <span>{link.name} (Coming Soon)</span>
+                  </div>
+                )
               ))}
             </div>
           </div>

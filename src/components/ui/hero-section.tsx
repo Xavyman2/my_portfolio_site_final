@@ -55,7 +55,7 @@ export function HeroSection() {
               </div>
               <div className="text-left">
                 <p className="text-sm text-foreground/60">Call directly</p>
-                <p className="font-medium">+1 (234) 567-890</p>
+                <p className="font-medium">+256 754 425 315</p>
               </div>
             </a>
             

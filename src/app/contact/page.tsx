@@ -35,7 +35,7 @@ const contactMethods = [
   {
     icon: MapPin,
     label: 'Location',
-    value: 'San Francisco, CA',
+    value: 'Uganda, Mityana Municipality',
     href: undefined,
     description: 'Available for remote work',
   },

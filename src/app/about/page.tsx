@@ -32,26 +32,26 @@ const timeline = [
   {
     year: '2024',
     title: 'Senior Full-stack Developer',
-    company: 'OpenRouter',
+    company: 'NextRouter',
     description: 'Leading development of enterprise Next.js applications, mentoring junior developers, and implementing best practices at the company I co-created.',
   },
   {
     year: '2022',
     title: 'Full-stack Developer',
-    company: 'OpenRouter',
+    company: 'NextRouter',
     description: 'Built and maintained client websites using modern web technologies, focusing on performance and user experience.',
   },
   {
     year: '2020',
     title: 'Frontend Developer',
-    company: 'OpenRouter',
+    company: 'NextRouter',
     description: 'Developed responsive web applications and collaborated with design teams to create pixel-perfect interfaces.',
   },
   {
     year: '2019',
-    title: 'Co-Founded OpenRouter',
-    company: 'OpenRouter',
-    description: 'Started as a curious individual with partners, co-creating OpenRouter and continuously improving my skills through hands-on experience.',
+    title: 'Co-Founded NextRouter',
+    company: 'NextRouter',
+    description: 'Started as a curious individual with partners, co-creating NextRouter and continuously improving my skills through hands-on experience.',
   },
 ]
 
@@ -145,10 +145,10 @@ export default function AboutPage() {
                   About Me
                 </h1>
                 <p className="text-lg md:text-xl mb-4 leading-relaxed" style={{ color: 'var(--color-foreground)', opacity: 0.8 }}>
-                  I'm a passionate Next.js developer and co-founder of OpenRouter, with a love for creating beautiful, performant web experiences.
+                  I'm a passionate Next.js developer and co-founder of NextRouter, with a love for creating beautiful, performant web experiences.
                 </p>
                 <p className="text-lg leading-relaxed mb-6" style={{ color: 'var(--color-foreground)', opacity: 0.7 }}>
-                  Since 2019, I started as a curious individual who co-created OpenRouter with partners. Through years of hands-on experience, 
+                  Since 2019, I started as a curious individual who co-created NextRouter with partners. Through years of hands-on experience, 
                   I've developed expertise in building modern web applications that are fast, accessible, and delightful to use.
                 </p>
                 
@@ -215,7 +215,7 @@ export default function AboutPage() {
                   </li>
                   <li className="flex items-start">
                     <span className="font-semibold mr-2">🚀</span>
-                    <span>Co-founder of OpenRouter</span>
+                    <span>Co-founder of NextRouter</span>
                   </li>
                   <li className="flex items-start">
                     <span className="font-semibold mr-2">🎓</span>
