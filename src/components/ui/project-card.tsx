@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ExternalLink, CheckCircle } from 'lucide-react'
@@ -14,18 +15,36 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, className, compact = false }: ProjectCardProps) {
+  const [isNavigating, setIsNavigating] = useState(false)
+
+  const handleProjectClick = (e: React.MouseEvent) => {
+    // Prevent double clicks that might cause the error
+    if (isNavigating) {
+      e.preventDefault()
+      return
+    }
+    setIsNavigating(true)
+    
+    // Reset after a short delay
+    setTimeout(() => {
+      setIsNavigating(false)
+    }, 1000)
+  }
   if (compact) {
     return (
       <Link 
         href={`/projects/${project.slug}`}
+        onClick={handleProjectClick}
         className={cn(
           'group relative overflow-hidden rounded-lg border transition-all duration-300 block hover:shadow-xl hover:scale-[1.02]',
+          isNavigating && 'pointer-events-none opacity-75',
           className
         )}
         style={{
           backgroundColor: 'var(--color-background)',
           borderColor: 'var(--color-border)',
         }}
+        prefetch={true}
       >
         <div className="aspect-video relative overflow-hidden">
           <Image
@@ -79,8 +98,10 @@ export function ProjectCard({ project, className, compact = false }: ProjectCard
             className="text-sm font-medium inline-flex items-center gap-1 group-hover:gap-2 transition-all"
             style={{ color: 'var(--color-primary)' }}
           >
-            View Case Study 
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
+            {isNavigating ? 'Loading...' : 'View Case Study'}
+            <span className="group-hover:translate-x-1 transition-transform">
+              {isNavigating ? '⏳' : '→'}
+            </span>
           </div>
         </div>
       </Link>
@@ -135,9 +156,13 @@ export function ProjectCard({ project, className, compact = false }: ProjectCard
           ))}
         </div>
         
-        <Button asChild className="w-full">
-          <Link href={`/projects/${project.id}`}>
-            View Case Study
+        <Button asChild className={cn("w-full", isNavigating && "pointer-events-none opacity-75")}>
+          <Link 
+            href={`/projects/${project.slug}`}
+            onClick={handleProjectClick}
+            prefetch={true}
+          >
+            {isNavigating ? 'Loading...' : 'View Case Study'}
           </Link>
         </Button>
       </div>

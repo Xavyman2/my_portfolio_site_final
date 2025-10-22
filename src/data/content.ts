@@ -132,7 +132,7 @@ export const services: Service[] = [
       'SEO implementation',
       'Accessibility compliance',
     ],
-    price: 'From $3,000',
+    price: 'From $120',
     popular: true,
   },
   {
@@ -146,7 +146,7 @@ export const services: Service[] = [
       'Authentication & security',
       'Third-party integrations',
     ],
-    price: 'From $5,000',
+    price: 'From $250',
   },
   {
     id: 'maintenance-support',
@@ -159,6 +159,6 @@ export const services: Service[] = [
       'Content updates',
       '24/7 support',
     ],
-    price: 'From $300/month',
+    price: 'From $25/month',
   },
 ]

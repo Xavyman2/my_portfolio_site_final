@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { ErrorBoundary } from "@/components/ui/error-boundary";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -84,7 +85,9 @@ export default function RootLayout({
           <div className="min-h-screen flex flex-col">
             <Header />
             <main id="main-content" className="flex-1">
-              {children}
+              <ErrorBoundary>
+                {children}
+              </ErrorBoundary>
             </main>
             <Footer />
           </div>
