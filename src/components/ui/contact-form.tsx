@@ -122,7 +122,7 @@ export function ContactForm() {
             color: 'var(--color-foreground)',
             borderColor: 'var(--color-border)',
           }}
-          placeholder="+1 (555) 123-4567"
+          placeholder="+256 (777) 123-4567"
         />
       </div>
 
@@ -143,10 +143,11 @@ export function ContactForm() {
             }}
           >
             <option value="">Select budget range</option>
-            <option value="<5k">{"Less than $5,000"}</option>
-            <option value="5k-10k">$5,000 - $10,000</option>
-            <option value="10k-25k">$10,000 - $25,000</option>
-            <option value="25k+">$25,000+</option>
+            <option value="<120">{"Less than $120"}</option>
+            <option value="120-250">$120 - $250</option>
+            <option value="250-500">$250 - $500</option>
+            <option value="500-1000">$500 - $1,000</option>
+            <option value="1000+">$1,000+</option>
           </select>
         </div>
 
